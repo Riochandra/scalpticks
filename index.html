@@ -18,7 +18,7 @@
  <label class="field hidden" id="customWindowField">Custom minutes<input id="customWindow" type="number" min="1" max="60" step="1" value="20" inputmode="numeric" aria-label="Custom activity window in minutes"></label>
  <label class="field">Minimum spike<select id="minSpike"><option value="1">1.0×</option><option value="1.5">1.5×</option><option value="2" selected>2.0×</option><option value="3">3.0×</option><option value="5">5.0×</option><option value="10">10.0×</option></select></label>
  <label class="field">Show<select id="topN"><option>25</option><option>50</option><option>100</option></select></label>
- <label class="check"><input type="checkbox" id="alertsOnly"> Spikes only</label>
+ <label class="check"><input type="checkbox" id="alertsOnly" checked> Spikes only</label>
  <div class="spacer"></div><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false" title="Enable or disable dashboard spike alarm">ALARM OFF</button><button id="reconnect" class="btn-primary">↻ Reconnect</button>
 </section>
 <section class="metrics"><div class="metric"><div class="k">Markets monitored</div><div class="v" id="mMarkets">—</div></div><div class="metric"><div class="k">Trades / selected window</div><div class="v" id="mTrades">—</div></div><div class="metric"><div class="k">Markets ≥ 2×</div><div class="v" id="mSpikes">—</div></div><div class="metric"><div class="k">Baseline coverage</div><div class="v" id="mCoverage">Warming</div></div></section>
