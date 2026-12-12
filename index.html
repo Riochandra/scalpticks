@@ -14,7 +14,7 @@
 <section class="controls">
  <label class="field search">Search market<input id="search" placeholder="BTC, ETH, SOL…"></label>
  <label class="field">Min 24h turnover<select id="minTurn"><option value="1000000">≥ $1M</option><option value="5000000" selected>≥ $5M</option><option value="10000000">≥ $10M</option><option value="25000000">≥ $25M</option><option value="50000000">≥ $50M</option><option value="100000000">≥ $100M</option></select></label>
- <label class="field">Activity window<select id="window"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="custom">Custom</option></select></label>
+ <label class="field">Activity window<select id="window"><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="custom">Custom</option></select></label>
  <label class="field hidden" id="customWindowField">Custom minutes<input id="customWindow" type="number" min="1" max="60" step="1" value="20" inputmode="numeric" aria-label="Custom activity window in minutes"></label>
  <label class="field">Minimum spike<select id="minSpike"><option value="1">1.0×</option><option value="1.5">1.5×</option><option value="2" selected>2.0×</option><option value="3">3.0×</option><option value="5">5.0×</option><option value="10">10.0×</option></select></label>
  <label class="field">Show<select id="topN"><option>25</option><option>50</option><option>100</option></select></label>
