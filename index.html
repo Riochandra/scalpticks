@@ -19,7 +19,7 @@
  <label class="field">Minimum spike<select id="minSpike"><option value="1">1.0×</option><option value="1.5">1.5×</option><option value="2" selected>2.0×</option><option value="3">3.0×</option><option value="5">5.0×</option><option value="10">10.0×</option></select></label>
  <label class="field">Show<select id="topN"><option>25</option><option>50</option><option>100</option></select></label>
  <label class="check"><input type="checkbox" id="alertsOnly" checked> Spikes only</label>
- <div class="spacer"></div><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false" title="Enable or disable dashboard spike alarm">ALARM OFF</button><button id="reconnect" class="btn-primary">↻ Reconnect</button>
+ <div class="spacer"></div><button id="soundToggle" class="sound-toggle on" type="button" aria-pressed="true" title="Enable or disable dashboard spike alarm">ALARM ON</button><button id="reconnect" class="btn-primary">↻ Reconnect</button>
 </section>
 <section class="metrics"><div class="metric"><div class="k">Markets monitored</div><div class="v" id="mMarkets">—</div></div><div class="metric"><div class="k">Trades / selected window</div><div class="v" id="mTrades">—</div></div><div class="metric"><div class="k">Markets ≥ 2×</div><div class="v" id="mSpikes">—</div></div><div class="metric"><div class="k">Baseline coverage</div><div class="v" id="mCoverage">Warming</div></div></section>
 <div class="layout"><section class="panel"><div class="panel-head"><strong><span class="section-tag">01</span>Most active · ranked by tick-rate spike</strong><span class="legend"><span>🟠 elevated activity</span><span id="basis">Baseline: prior 60m</span></span></div><div class="table-wrap"><table><thead><tr><th class="sort" data-sort="symbol">Market</th><th class="sort" data-sort="price">Price</th><th class="sort" data-sort="change">24h</th><th class="sort" data-sort="c5">Trades 5m</th><th class="sort" data-sort="c10">Trades 10m</th><th class="sort" data-sort="c15">Trades 15m</th><th class="sort" data-sort="activeCount">Window trades</th><th class="sort" data-sort="spike">Spike</th><th>Baseline</th></tr></thead><tbody id="rows"><tr><td colspan="9" class="empty">Loading Bybit market data…</td></tr></tbody></table></div><div class="foot">Counts are individual public trade records received from Bybit. The selected-window column follows your activity-window filter.</div></section>
@@ -34,7 +34,7 @@ const BASELINE_MS=60*60*1000, MIN_BASELINE_MS=5*60*1000, MAX_EVENTS_AGE=125*60*1
 const EXCLUDED=new Set(['USDT','USDC','USDE','DAI','FDUSD','TUSD','USDD','PYUSD','USDP','EUR','USD','USTC','BUSD','USDS','USD1']);
 const $=id=>document.getElementById(id);
 let markets=new Map(),events=new Map(),ws=null,reconnectTimer=null,pingTimer=null,renderTimer=null,universeTimer=null,alertItems=[],sortKey='spike',sortDir=-1,connecting=false,subscribed=[];
-let soundEnabled=false,audioContext=null,lastAlarmAt=0;
+let soundEnabled=true,audioContext=null,lastAlarmAt=0;
 // One grouped alert per ticker; count only fresh threshold crossings.
 const spikeCounts=new Map(),spikeActive=new Set();
 const fmt=(n,d=0)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:d});
